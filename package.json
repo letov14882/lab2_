@@ -1,0 +1,19 @@
+{
+  "name": "survey-form-electron",
+  "version": "1.0.0",
+  "description": "Electron-застосунок для проведення опитування користувача та збереження відповідей у файл.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "survey",
+    "questionnaire"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.0.1"
+  }
+}

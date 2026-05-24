@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Форма опитування</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Лабораторна робота · Варіант 1</p>
+        <h1>Форма опитування</h1>
+        <p class="hero-text">Дайте відповіді на питання. Після завершення застосунок збереже результати у файл на диску.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card survey-card" aria-labelledby="questionTitle">
+        <div class="survey-status">
+          <span id="questionCounter">Питання 1 із 5</span>
+          <span id="savedCounter">Збережених опитувань: 0</span>
+        </div>
+
+        <progress id="progressBar" value="1" max="5" aria-label="Прогрес опитування"></progress>
+
+        <form id="surveyForm" novalidate>
+          <label id="questionTitle" class="question-label" for="answerInput"></label>
+          <textarea
+            id="answerInput"
+            name="answer"
+            rows="7"
+            maxlength="2000"
+            placeholder="Введіть відповідь..."
+            required
+          ></textarea>
+
+          <div class="input-footer">
+            <p id="validationMessage" class="validation" aria-live="polite"></p>
+            <span id="charCounter">0 / 2000</span>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="backButton" class="button secondary">Назад</button>
+            <button type="submit" id="nextButton" class="button primary">Далі</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card info-card" aria-labelledby="infoTitle">
+        <h2 id="infoTitle">Інформація</h2>
+        <ul class="quality-list">
+          <li>Покрокове проходження питань.</li>
+          <li>Перевірка порожніх відповідей.</li>
+          <li>Помітний прогрес і повідомлення про результат.</li>
+          <li>Збереження кожного завершеного опитування у JSON-файл.</li>
+        </ul>
+
+        <div id="resultBox" class="result-box hidden" aria-live="polite">
+          <h3>Опитування збережено</h3>
+          <p id="resultText"></p>
+          <button type="button" id="openFolderButton" class="button secondary full-width">Показати файл</button>
+          <button type="button" id="restartButton" class="button primary full-width">Нове опитування</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Файл відповідей:</span>
+      <code id="filePath">визначається...</code>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
